@@ -32,7 +32,6 @@ function solve() {
     const tdMarkEl = document.createElement("td");
     const markEl = document.createElement("input");
     markEl.type = "checkbox";
-    markEl.value = 0;
     tdMarkEl.appendChild(markEl);
     trEl.appendChild(tdMarkEl);
 
@@ -52,5 +51,31 @@ function solve() {
     for (const furniture of furnitureObjs) {
       addFurniture(furniture, tableParentEl);
     }
+  }
+
+  const buyButtonEl = document.querySelector("#shop input[type='submit']");
+  console.log(buyButtonEl);
+  buyButtonEl.addEventListener("click", handleBuyButtonClick);
+
+  function handleBuyButtonClick(event) {
+    event.preventDefault();
+    const tableRowElms = document.querySelectorAll("tbody tr");
+    let boughtFurniture = [];
+    let totalPrice = 0;
+    let totalDecFactor = 0;
+
+    for (const row of tableRowElms) {
+      const checkbox = row.querySelector("input[type='checkbox']");
+      if (checkbox.checked) {
+        boughtFurniture.push(row.querySelector("td:nth-child(2) p").textContent);
+        totalPrice += Number(row.querySelector("td:nth-child(3) p").textContent);
+        totalDecFactor += Number(row.querySelector("td:nth-child(4) p").textContent);
+      }
+    }
+
+    const textAreaEl = document.querySelector("#shop textarea");
+
+    textAreaEl.value = boughtFurniture.length !== 0 ? `Bought furniture: ${boughtFurniture.join(", ")}\nTotal price: ${totalPrice}\nAverage decoration factor: ${(totalDecFactor / boughtFurniture.length)}
+    ` : "";
   }
 }
