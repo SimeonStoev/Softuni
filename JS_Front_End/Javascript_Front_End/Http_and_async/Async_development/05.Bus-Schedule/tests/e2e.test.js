@@ -112,17 +112,17 @@ describe('E2E tests', function () {
       const data = mockData.list[0];
       const { get } = await handle(endpoints.catalog(data._id));
       get(data);
-      await page.waitForSelector('#depart' , { timeout: interval });
+      await page.waitForSelector('#depart', { timeout: interval });
 
-      await page.click('[value="Depart"]' , { timeout: interval });
+      await page.click('[value="Depart"]', { timeout: interval });
 
-      await page.waitForSelector('#depart' , { timeout: interval });
+      await page.waitForSelector('#depart', { timeout: interval });
 
       const search = await page.$$eval(`#depart`, (t) =>
         t.map((s) => s.disabled)
       );
 
-      await page.waitForSelector('#depart' , { timeout: interval });
+      await page.waitForSelector('#depart', { timeout: interval });
       expect(search[0]).to.be.true;
     });
 
@@ -131,17 +131,17 @@ describe('E2E tests', function () {
       const data = mockData.list[0];
       const { get } = await handle(endpoints.catalog(data._id));
       get(data);
-      await page.waitForSelector('#depart' , { timeout: interval });
+      await page.waitForSelector('#depart', { timeout: interval });
 
-      await page.click('[value="Depart"]' , { timeout: interval });
+      await page.click('[value="Depart"]', { timeout: interval });
 
-      await page.waitForSelector('#arrive' , { timeout: interval });
+      await page.waitForSelector('#arrive', { timeout: interval });
 
       const search = await page.$$eval(`#arrive`, (t) =>
         t.map((s) => s.disabled)
       );
 
-      await page.waitForSelector('#arrive' , { timeout: interval });
+      await page.waitForSelector('#arrive', { timeout: interval });
       expect(search[0]).to.be.false;
     });
 
@@ -150,11 +150,11 @@ describe('E2E tests', function () {
       const data = mockData.list[0];
       const { get } = await handle(endpoints.catalog(data._id));
       get(data);
-      await page.waitForSelector('#depart' , { timeout: interval });
+      await page.waitForSelector('#depart', { timeout: interval });
 
-      await page.click('[value="Depart"]' , { timeout: interval });
+      await page.click('[value="Depart"]', { timeout: interval });
 
-      await page.waitForSelector('#arrive' , { timeout: interval });
+      await page.waitForSelector('#arrive', { timeout: interval });
 
       await page.click('[value="Arrive"]', { timeout: interval });
 
@@ -162,7 +162,7 @@ describe('E2E tests', function () {
         t.map((s) => s.disabled)
       );
 
-      await page.waitForSelector('#arrive' , { timeout: interval });
+      await page.waitForSelector('#arrive', { timeout: interval });
       expect(search[0]).to.be.true;
     });
   });
